@@ -5,3 +5,124 @@
 .img-card {
   width: 200px;
 }
+
+/* =========================================
+   ОБЩИЕ СТИЛИ (Для всех страниц)
+   ========================================= */
+   body {
+    font-family: sans-serif; /* Рекомендую добавить общий шрифт */
+    margin: 0;
+}
+
+/* =========================================
+   СТРАНИЦА 1: ГЛАВНАЯ (.page-home)
+   ========================================= */
+
+/* 1. Хедер абсолютно позиционирован */
+.page-home header {
+    position: relative;
+    padding-top: 120px;
+}
+
+.page-home header > div:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* background-color: #f0f0f0; Можно оставить или убрать */
+    padding: 10px;
+}
+
+/* 2. Секция с целью: внешние отступы меньше внутренних */
+.page-home main section:first-of-type {
+    margin: 20px;
+    padding: 50px;
+    border: 1px solid #ccc; /* Рамка для наглядности */
+}
+
+/* 3. Первая буква: тень и цвет */
+.page-home main section:first-of-type p:first-of-type::first-letter {
+    color: #D8BFD8;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* 4. Секция с таблицей: смещение при наведении */
+.page-home main section:last-of-type {
+    transition: transform 0.3s ease;
+    border: 1px solid transparent; 
+}
+
+.page-home main section:last-of-type:hover {
+    transform: translate(-5px, 5px);
+}
+
+/* 5. Футер: красный текст через 2 сек */
+.page-home footer {
+    padding: 20px;
+    transition: all 2s ease;
+}
+
+.page-home footer:hover,
+.page-home footer:hover a {
+    color: red;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   СТРАНИЦА 2: ПОСЛУГИ (.page-services)
+   ========================================= */
+
+/* Чтобы контент не залезал под фиксированный хедер */
+.page-services {
+    padding-top: 160px; 
+}
+
+/* 1. Хедер фиксирован сверху */
+.page-services header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff; /* Обязательно фон */
+    z-index: 1000;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 2. Рамки для article (темно-голубая, точки + верхняя сплошная) */
+.page-services article {
+    border: 3px dotted darkblue; /* Общая рамка */
+    border-top: 1px solid darkblue; /* Переопределение верха */
+    margin-bottom: 25px;
+    padding: 15px;
+}
+
+/* 3. Слово "Вартість": жирное, курсив, крупное */
+.page-services article p strong {
+    font-weight: 900;
+    font-size: 1.3em;
+    font-style: italic;
+}
+
+/* 4. Анимация фото в негатив */
+.page-services .img-card {
+    transition: filter 0.4s ease;
+}
+
+.page-services .img-card:hover {
+    filter: invert(100%);
+}
+
+/* 5. Ссылки: светло-зеленый (только на этой странице) */
+.page-services a:link {
+    color: lightgreen;
+}
+
+.page-home header nav {
+  margin-top: 100px; /* Подбери это число: если мало - ставь 180px, если много - 120px */
+  position: relative; /* На всякий случай, чтобы z-index работал правильно */
+  z-index: 10; /* Поднимаем меню, чтобы оно было кликабельным */
+}
