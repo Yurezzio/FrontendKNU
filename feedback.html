@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зворотній зв'язок</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div>
+    <header>
+      <div>
+        <img class="img-logo" src="img/logo.jpg" alt="Логотип Психологічної підтримки">
+        <h1>Душевний спокій</h1>
+      </div>
+    </header>
+
+    <main>
+      <h2>Форма зворотного зв’язку</h2>
+      <p>Ми цінуємо вашу думку! Будь ласка, заповніть форму нижче.</p>
+
+      <form action="/submit-feedback" method="POST">
+
+        <fieldset>
+          <legend>Персональна інформація</legend>
+
+          <div>
+            <label for="full_name">Прізвище та ім’я:</label><br>
+            <input type="text" id="full_name" name="user_name" required>
+          </div>
+          <br>
+          <div>
+            <label for="email">E-mail:</label><br>
+            <input type="email" id="email" name="user_email" required>
+          </div>
+          <br>
+          <div>
+            <label for="age">Вік:</label><br>
+            <input type="number" id="age" name="user_age" min="1" max="120">
+          </div>
+        </fieldset>
+        <br>
+
+        <div>
+          <label for="purpose">Мета зворотнього зв’язку:</label><br>
+          <select id="purpose" name="feedback_purpose">
+            <option value="cooperation">Співпраця</option>
+            <option value="complaint">Скарга на якість послуги</option>
+            <option value="suggestion">Пропозиція</option>
+            <option value="bug_report">Наявність помилки на сайті</option>
+          </select>
+        </div>
+        <br>
+
+        <div>
+          <label for="details">Детально:</label><br>
+          <textarea id="details" name="user_details" rows="8" cols="60" maxlength="500"
+            placeholder="Опишіть вашу думку тут (до 500 символів)..."></textarea>
+        </div>
+        <br>
+
+        <div>
+          <input type="checkbox" id="consent" name="user_consent" required>
+          <label for="consent">Я даю згоду на обробку моєї персональної інформації.</label>
+        </div>
+        <br>
+
+        <div>
+          <button type="submit">Відправити</button>
+        </div>
+
+      </form>
+    </main>
+
+    <footer>
+      <hr>
+      <a href="index.html">Перейти на Головну сторінку</a>
+      <hr>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>
